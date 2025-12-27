@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>علامات امتحان منتصف الفصل</title>
+
+<style>
+body {
+    font-family: "Tahoma", Arial;
+    direction: rtl;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card {
+    background: #ffffff;
+    width: 360px;
+    padding: 30px 25px;
+    border-radius: 14px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    text-align: center;
+}
+
+.card h2 {
+    margin: 0;
+    color: #2c5364;
+}
+
+.card h3 {
+    margin: 10px 0 5px;
+    color: #444;
+    font-weight: normal;
+}
+
+.card p {
+    margin: 5px 0 20px;
+    color: #666;
+    font-size: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #2c5364;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #203a43;
+}
+
+.result {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}
+.footer {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #888;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>التصميم الصحفي وفنون الكتاب</h2>
+    <h3>علامات امتحان منتصف الفصل</h3>
+    <p>MID</p>
+
+    <input type="text" id="id" placeholder="أدخل الرقم الجامعي">
+    <button onclick="check()">عرض العلامة</button>
+
+    <div class="result" id="result"></div>
+
+    <div class="footer">
+        العلامة من 30 — يرجى إدخال الرقم الجامعي بشكل صحيح
+    </div>
+</div>
+
+<script>
+const grades = {
+"202010573":18,
+"202110025":23,
+"202110798":23,
+"202120734":18,
+"202121674":23,
+"202210289":19,
+"202210292":23,
+"202210302":21,
+"202210422":20,
+"202212322":27,
+"202220894":21,
+"202220948":18,
+"202221025":28,
+"202221152":19,
+"202221202":23,
+"202310352":18,
+"202310403":22,
+"202310913":23,
+"202311239":20,
+"202311637":26,
+"202312443":23,
+"202312814":21,
+"202312844":20,
+"202313366":20,
+"202313931":22,
+"202320308":27
+};
+
+function check() {
+    const id = document.getElementById("id").value.trim();
+    const result = document.getElementById("result");
+
+    if (grades[id] !== undefined) {
+        result.style.color = "#2c5364";
+        result.innerHTML = "علامتك: " + grades[id];
+    } else {
+        result.style.color = "red";
+        result.innerHTML = "الرقم الجامعي غير موجود";
+    }
+}
+</script>
+
+</body>
+</html>
